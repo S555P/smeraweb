@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Mastery Test – TERRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container container-header">
+      <a href="index.html" class="logo">
+        <img src="TERRA%20LOGO%20BACK.png" alt="TERRA" class="logo-img" width="40" height="40"> TERRA
+      </a>
+      <form id="terra-search-form" class="header-search" action="search.html" method="get" role="search">
+        <label for="terra-search-input" class="sr-only">Search lessons and units</label>
+        <input type="search" id="terra-search-input" name="q" placeholder="Search lessons..." maxlength="100" aria-label="Search">
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="learn.html" class="active">Learn</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-unit-test">
+      <div class="container">
+        <h1 id="unit-test-title">Unit Mastery Test</h1>
+        <p id="unit-test-subtitle">20 questions covering all lessons in this unit.</p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div id="unit-test-intro" class="card unit-test-intro">
+          <p class="mt-0">Answer all 20 questions. You can review your answers before submitting. Good luck!</p>
+          <button type="button" id="start-unit-test-btn" class="btn btn-primary">Start test</button>
+        </div>
+        <form id="unit-test-form" hidden>
+          <div id="unit-test-questions"></div>
+          <div class="unit-test-submit">
+            <button type="submit" class="btn btn-primary">Submit answers</button>
+          </div>
+        </form>
+        <div id="unit-test-results" class="card unit-test-results" hidden>
+          <h2>Results</h2>
+          <p id="unit-test-score" class="unit-test-score"></p>
+          <p id="unit-test-message"></p>
+          <a href="learn.html" class="btn btn-secondary">Back to curriculum</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TERRA – Student Learning Hub. Geography &amp; World Studies.</p>
+      <p><a href="learn.html">Learn</a> · <a href="schedule.html">Schedule</a> · <a href="dashboard.html">Dashboard</a> · <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+  <div id="terra-chat-widget"></div>
+  <script src="js/header.js"></script>
+  <script src="js/unit-test-data.js"></script>
+  <script src="js/unit-test.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile – TERRA | Your Dashboard</title>
+  <meta name="description" content="Your TERRA profile: completed units, badges, and tutoring sessions attended or hosted.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container container-header">
+      <a href="index.html" class="logo">
+        <img src="TERRA%20LOGO%20BACK.png" alt="TERRA" class="logo-img" width="40" height="40"> TERRA
+      </a>
+      <form id="terra-search-form" class="header-search" action="search.html" method="get" role="search">
+        <label for="terra-search-input" class="sr-only">Search lessons and units</label>
+        <input type="search" id="terra-search-input" name="q" placeholder="Search lessons..." maxlength="100" aria-label="Search">
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html" class="active">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Your Profile</h1>
+        <p>Your personalized student dashboard: completed units, badges, and contributions.</p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Summary</h2>
+        <div class="card">
+          <p class="mt-0">Your progress and badges are synced with the <a href="dashboard.html">Dashboard</a>. Here you can see a quick summary of what you’ve completed and how you’ve contributed to TERRA.</p>
+          <ul>
+            <li><strong>Completed units:</strong> Shown on your Dashboard progress bars.</li>
+            <li><strong>Badges:</strong> Earned for milestones (e.g., first lesson, unit completion) and for peer tutoring.</li>
+            <li><strong>Tutoring:</strong> Sessions you’ve attended or hosted appear in your activity.</li>
+          </ul>
+          <a href="dashboard.html" class="btn btn-primary">View full progress</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Badges at a glance</h2>
+        <div class="card">
+          <p class="mt-0">Your earned badges also appear on your Dashboard with live progress.</p>
+          <div class="badges">
+            <span class="badge"><span class="badge-icon" aria-hidden="true">🚀</span>First lesson</span>
+            <span class="badge"><span class="badge-icon" aria-hidden="true">🧭</span>Unit 1 complete</span>
+            <span class="badge"><span class="badge-icon" aria-hidden="true">🏔️</span>Halfway (3 units)</span>
+            <span class="badge"><span class="badge-icon" aria-hidden="true">🌎</span>All units complete</span>
+            <span class="badge"><span class="badge-icon" aria-hidden="true">🤝</span>Peer tutor</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Contributions</h2>
+        <div class="card">
+          <h3>Teaching &amp; helping others</h3>
+          <p class="mt-0">When you lead a tutoring session or share a lesson in the Community, you’re contributing to peer-to-peer learning. Those contributions are part of your profile and help others see you as a resource.</p>
+          <a href="schedule.html" class="btn btn-secondary">Sign up to tutor</a>
+          <a href="community.html" class="btn btn-secondary">Share a lesson</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TERRA – Student Learning Hub. Geography &amp; World Studies.</p>
+      <p><a href="learn.html">Learn</a> · <a href="schedule.html">Schedule</a> · <a href="dashboard.html">Dashboard</a> · <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+  <div id="terra-chat-widget"></div>
+  <script src="js/header.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

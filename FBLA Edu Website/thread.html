@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thread – TERRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container container-header">
+      <a href="index.html" class="logo">
+        <img src="TERRA%20LOGO%20BACK.png" alt="TERRA" class="logo-img" width="40" height="40"> TERRA
+      </a>
+      <form id="terra-search-form" class="header-search" action="search.html" method="get" role="search">
+        <label for="terra-search-input" class="sr-only">Search</label>
+        <input type="search" id="terra-search-input" name="q" placeholder="Search lessons..." maxlength="100">
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+      <button type="button" class="nav-toggle" aria-label="Open menu"></button>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html" class="active">Community</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-small">
+      <div class="container">
+        <h1 id="thread-title">Thread</h1>
+        <p id="thread-meta" class="thread-meta"></p>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="container">
+        <nav class="breadcrumb">
+          <a href="community.html">Community</a> <span aria-hidden="true">/</span>
+          <a href="#" id="thread-back">Discussions</a> <span aria-hidden="true">/</span>
+          <span id="thread-title-short">Thread</span>
+        </nav>
+        <div id="thread-posts" class="thread-posts"></div>
+        <div class="card thread-reply-box">
+          <h3>Say something</h3>
+          <p class="mt-0">Add your answer or comment below. Be respectful and helpful!</p>
+          <form id="thread-reply-form">
+            <label for="reply-author" class="sr-only">Your name (optional)</label>
+            <input type="text" id="reply-author" placeholder="Your name (optional)" maxlength="50" class="reply-input">
+            <label for="reply-text" class="sr-only">Your message</label>
+            <textarea id="reply-text" placeholder="Write your reply..." rows="4" required class="reply-textarea"></textarea>
+            <button type="submit" class="btn btn-primary">Post reply</button>
+          </form>
+        </div>
+        <p><a href="community.html" class="btn btn-secondary">Back to Community</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TERRA – Student Learning Hub.</p>
+      <p><a href="community.html">Community</a> · <a href="learn.html">Learn</a> · <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+  <div id="terra-chat-widget"></div>
+  <script src="js/header.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/community-data.js"></script>
+  <script src="js/thread.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

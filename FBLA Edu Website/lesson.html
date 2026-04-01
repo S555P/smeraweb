@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson – TERRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container container-header">
+      <a href="index.html" class="logo">
+        <img src="TERRA%20LOGO%20BACK.png" alt="TERRA" class="logo-img" width="40" height="40"> TERRA
+      </a>
+      <form id="terra-search-form" class="header-search" action="search.html" method="get" role="search">
+        <label for="terra-search-input" class="sr-only">Search lessons and units</label>
+        <input type="search" id="terra-search-input" name="q" placeholder="Search lessons..." maxlength="100" aria-label="Search">
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="learn.html" class="active">Learn</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="lesson-main">
+    <div class="container page-section">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="learn.html">Learn</a> <span aria-hidden="true">/</span>
+        <a href="learn.html" id="breadcrumb-unit">Unit</a> <span aria-hidden="true">/</span>
+        <span id="breadcrumb-title">Lesson</span>
+      </nav>
+      <h1 id="lesson-title" class="lesson-page-title"></h1>
+      <p class="lesson-meta" id="lesson-meta"></p>
+
+      <!-- Slideshow -->
+      <section class="lesson-block lesson-slideshow" aria-label="Lesson slides">
+        <h2>Lesson slides</h2>
+        <div class="slide-wrap">
+          <iframe id="slide-iframe" title="Lesson presentation" src="" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      <!-- Related videos (links to YouTube) -->
+      <section class="lesson-block lesson-videos" aria-label="Related videos">
+        <h2>Related videos</h2>
+        <p class="video-caption">Watch these YouTube videos to go deeper on this topic. All links open in a new tab.</p>
+        <ul id="lesson-video-links" class="video-links-list"></ul>
+      </section>
+
+      <!-- Written summary -->
+      <section class="lesson-block lesson-summary" aria-label="Summary">
+        <h2>Summary</h2>
+        <p id="lesson-summary" class="summary-text"></p>
+      </section>
+
+      <!-- 6-question mastery quiz -->
+      <section class="lesson-block lesson-quiz" aria-label="Practice quiz">
+        <h2>Practice mastery quiz (6 questions)</h2>
+        <p>Answer all 6 questions to check your understanding.</p>
+        <div id="quiz-container"></div>
+        <p id="quiz-result" class="quiz-result" aria-live="polite" hidden></p>
+      </section>
+
+      <!-- Mark complete & next -->
+      <div class="lesson-actions">
+        <label class="lesson-complete-label">
+          <input type="checkbox" id="lesson-complete-cb" aria-label="Mark this lesson complete">
+          Mark this lesson complete
+        </label>
+        <div class="lesson-nav-links">
+          <a href="learn.html" class="btn btn-secondary">Back to curriculum</a>
+          <a id="next-lesson-link" href="#" class="btn btn-primary" style="display: none;">Next lesson</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="lesson-error" class="container page-section" hidden>
+    <div class="card">
+      <h2>Lesson not found</h2>
+      <p>Check the URL or <a href="learn.html">return to the curriculum</a>.</p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TERRA – Student Learning Hub. Geography &amp; World Studies.</p>
+      <p><a href="learn.html">Learn</a> · <a href="schedule.html">Schedule</a> · <a href="dashboard.html">Dashboard</a> · <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+  <div id="terra-chat-widget"></div>
+  <script src="js/header.js"></script>
+  <script src="js/lesson-data.js"></script>
+  <script src="js/lesson.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community – TERRA | Discussion &amp; Study Groups</title>
+  <meta name="description" content="Join TERRA's community: discussion boards by unit, peer Q&amp;A, study groups, and student-submitted lessons.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container container-header">
+      <a href="index.html" class="logo">
+        <img src="TERRA%20LOGO%20BACK.png" alt="TERRA" class="logo-img" width="40" height="40"> TERRA
+      </a>
+      <form id="terra-search-form" class="header-search" action="search.html" method="get" role="search">
+        <label for="terra-search-input" class="sr-only">Search</label>
+        <input type="search" id="terra-search-input" name="q" placeholder="Search lessons..." maxlength="100">
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html" class="active">Community</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Community</h1>
+        <p>Discussion boards by topic, peer Q&amp;A with upvoting, study groups, and a space to submit and share your own lessons.</p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Discussion by unit</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Unit 1: Map Skills</h3>
+            <p>Questions and discussions about geography basics, maps, and coordinates.</p>
+            <a href="discussions.html?unit=1" class="btn btn-secondary">View discussions</a>
+          </div>
+          <div class="card">
+            <h3>Unit 2: Earth &amp; Space</h3>
+            <p>Rotation, seasons, time zones, and hemispheres.</p>
+            <a href="discussions.html?unit=2" class="btn btn-secondary">View discussions</a>
+          </div>
+          <div class="card">
+            <h3>Unit 3: Continents &amp; Oceans</h3>
+            <p>Continents, oceans, landforms, and climate.</p>
+            <a href="discussions.html?unit=3" class="btn btn-secondary">View discussions</a>
+          </div>
+          <div class="card">
+            <h3>Unit 4: Physical Geography</h3>
+            <p>Landforms, water cycle, volcanoes, erosion.</p>
+            <a href="discussions.html?unit=4" class="btn btn-secondary">View discussions</a>
+          </div>
+          <div class="card">
+            <h3>Unit 5: Climate &amp; Weather</h3>
+            <p>Weather, climate zones, and natural disasters.</p>
+            <a href="discussions.html?unit=5" class="btn btn-secondary">View discussions</a>
+          </div>
+          <div class="card">
+            <h3>Unit 6: Human &amp; Environmental</h3>
+            <p>Population, culture, sustainability, and conservation.</p>
+            <a href="discussions.html?unit=6" class="btn btn-secondary">View discussions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Peer Q&amp;A (helpful answers upvoted)</h2>
+        <ul class="event-list">
+          <li class="event-item">
+            <h4>What’s the difference between latitude and longitude?</h4>
+            <p class="meta">Unit 1 · 12 upvotes on top answer</p>
+            <p>Short explanation with a simple diagram. Upvote helpful replies.</p>
+            <a href="thread.html?id=thread-1" class="btn btn-primary">View thread</a>
+          </li>
+          <li class="event-item">
+            <h4>Why do we have different time zones?</h4>
+            <p class="meta">Unit 2 · 8 upvotes on top answer</p>
+            <p>Peer explanation of Earth’s rotation and time zones.</p>
+            <a href="thread.html?id=thread-2" class="btn btn-primary">View thread</a>
+          </li>
+          <li class="event-item">
+            <h4>How do I remember all 7 continents?</h4>
+            <p class="meta">Unit 3 · 15 upvotes on top answer</p>
+            <p>Mnemonics and tips from other students.</p>
+            <a href="thread.html?id=thread-3" class="btn btn-primary">View thread</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Study groups</h2>
+        <p class="schedule-intro">Join a group to collaborate on a unit or exam prep. Your choices are saved on this device. For live video sessions, also sign up on the <a href="schedule.html">Schedule</a>.</p>
+        <div id="terra-study-groups" class="card-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TERRA – Student Learning Hub. Geography &amp; World Studies.</p>
+      <p><a href="learn.html">Learn</a> · <a href="schedule.html">Schedule</a> · <a href="dashboard.html">Dashboard</a> · <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+  <div id="terra-chat-widget"></div>
+  <script src="js/header.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/community-data.js"></script>
+  <script src="js/community.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

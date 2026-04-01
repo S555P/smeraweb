@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule – TERRA | Live Tutoring & Group Study</title>
+  <meta name="description" content="View and sign up for peer-led live tutoring sessions and group study opportunities on TERRA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container container-header">
+      <a href="index.html" class="logo">
+        <img src="TERRA%20LOGO%20BACK.png" alt="TERRA" class="logo-img" width="40" height="40"> TERRA
+      </a>
+      <form id="terra-search-form" class="header-search" action="search.html" method="get" role="search">
+        <label for="terra-search-input" class="sr-only">Search lessons and units</label>
+        <input type="search" id="terra-search-input" name="q" placeholder="Search lessons..." maxlength="100" aria-label="Search">
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="schedule.html" class="active">Schedule</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Live Tutoring &amp; Group Study</h1>
+        <p>Join peer-led tutoring sessions and group study times. Sign up with one click; meeting links and recordings are available here.</p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Upcoming Live Tutoring &amp; Study Sessions</h2>
+        <p class="schedule-intro">Select a date on the calendar to see that day’s sessions. Save your Gmail once below, then use <strong>Sign up</strong> on any session—no pop-up.</p>
+        <div class="card schedule-email-card" id="schedule-email-card">
+          <h3 class="mt-0">Gmail for meeting links</h3>
+          <p class="meta mt-0 mb-0">Enter the address where you want the meeting link. Click <strong>Save email</strong>, then sign up for sessions in the list.</p>
+          <div class="schedule-email-row">
+            <input type="email" id="schedule-global-email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" aria-label="Gmail for meeting links">
+            <button type="button" class="btn btn-secondary" id="schedule-save-email-btn">Save email</button>
+          </div>
+          <p class="schedule-email-status" id="schedule-email-status" role="status" hidden></p>
+        </div>
+        <div id="schedule-calendar-wrap" class="schedule-calendar-wrap"></div>
+        <div id="schedule-sessions-list" class="schedule-sessions-list"></div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="card">
+          <h3>Session access</h3>
+          <p class="mt-0">After you sign up, the meeting link appears below each session you joined. In a full deployment, a confirmation would also go to your Gmail. Session recordings will be posted here after each session.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TERRA – Student Learning Hub. Geography &amp; World Studies.</p>
+      <p><a href="learn.html">Learn</a> · <a href="schedule.html">Schedule</a> · <a href="dashboard.html">Dashboard</a> · <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+  <div id="terra-chat-widget"></div>
+  <script src="js/header.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/schedule-sessions.js"></script>
+  <script>
+(function () {
+  'use strict';
+  var SIGNUP_KEY = 'terra-schedule-signups';
+  var EMAIL_KEY = 'terra-schedule-email-pref';
+  var SESSIONS = window.TERRA_SESSIONS_LIST || [];
+  function getSignups() {
+    try {
+      var raw = localStorage.getItem(SIGNUP_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) { return {}; }
+  }
+  function setSignup(eventId, email) {
+    var o = getSignups();
+    o[eventId] = email || true;
+    localStorage.setItem(SIGNUP_KEY, JSON.stringify(o));
+  }
+  function removeSignup(eventId) {
+    var o = getSignups();
+    delete o[eventId];
+    localStorage.setItem(SIGNUP_KEY, JSON.stringify(o));
+  }
+  function isSignedUp(eventId) {
+    return !!getSignups()[eventId];
+  }
+  function formatSessionDate(dateStr) {
+    try {
+      var d = new Date(dateStr + 'T12:00:00');
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    } catch (_) { return dateStr; }
+  }
+  var calendarYear = 2026;
+  var calendarMonth = 1;
+  var CALENDAR_MIN_MONTH = 1;
+  var CALENDAR_MAX_MONTH = 6;
+
+  function renderCalendar() {
+    var wrap = document.getElementById('schedule-calendar-wrap');
+    if (!wrap) return;
+    var year = calendarYear;
+    var month = calendarMonth;
+    var monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var firstDay = new Date(year, month, 1).getDay();
+    var sessionDates = {};
+    SESSIONS.forEach(function (s) {
+      var d = s.date;
+      if (d.substring(0, 4) === String(year) && parseInt(d.substring(5, 7), 10) === month + 1) sessionDates[parseInt(d.substring(8, 10), 10)] = (sessionDates[parseInt(d.substring(8, 10), 10)] || 0) + 1;
+    });
+    var canPrev = month > CALENDAR_MIN_MONTH;
+    var canNext = month < CALENDAR_MAX_MONTH;
+    var html = '<div class="schedule-calendar">';
+    html += '<div class="schedule-calendar-header">';
+    html += '<button type="button" class="schedule-calendar-arrow' + (canPrev ? '' : ' schedule-calendar-arrow-disabled') + '" data-dir="prev" aria-label="Previous month">&#9664;</button>';
+    html += '<h3 class="schedule-calendar-title">' + monthNames[month] + ' ' + year + '</h3>';
+    html += '<button type="button" class="schedule-calendar-arrow' + (canNext ? '' : ' schedule-calendar-arrow-disabled') + '" data-dir="next" aria-label="Next month">&#9654;</button>';
+    html += '</div>';
+    html += '<div class="schedule-calendar-grid">';
+    ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function (day) { html += '<span class="schedule-calendar-dayhead">' + day + '</span>'; });
+    for (var i = 0; i < firstDay; i++) html += '<span class="schedule-calendar-day schedule-calendar-day-empty"></span>';
+    for (var day = 1; day <= daysInMonth; day++) {
+      var hasSession = sessionDates[day];
+      var dateStr = year + '-' + (month + 1 < 10 ? '0' : '') + (month + 1) + '-' + (day < 10 ? '0' : '') + day;
+      html += '<span class="schedule-calendar-day' + (hasSession ? ' schedule-calendar-day-has-session' : '') + '" data-date="' + dateStr + '" title="' + (hasSession ? hasSession + ' session(s)' : '') + '">' + day + (hasSession ? ' <span class="schedule-dot"></span>' : '') + '</span>';
+    }
+    html += '</div></div>';
+    wrap.innerHTML = html;
+    wrap.querySelector('.schedule-calendar-arrow[data-dir="prev"]').addEventListener('click', function () {
+      if (!canPrev) return;
+      calendarMonth--;
+      renderCalendar();
+    });
+    wrap.querySelector('.schedule-calendar-arrow[data-dir="next"]').addEventListener('click', function () {
+      if (!canNext) return;
+      calendarMonth++;
+      renderCalendar();
+    });
+    wrap.querySelectorAll('.schedule-calendar-day-has-session').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var dateStr = el.getAttribute('data-date');
+        var list = document.getElementById('schedule-sessions-list');
+        var onDay = SESSIONS.filter(function (s) { return s.date === dateStr; });
+        if (onDay.length) {
+          lastDayFilter = dateStr;
+          list.innerHTML = '<h3>Sessions on ' + formatSessionDate(dateStr) + '</h3>' + renderSessionItems(onDay);
+          bindSessionButtons(list);
+          list.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  }
+  function bindSessionButtons(container) {
+    if (!container) return;
+    container.querySelectorAll('.schedule-signup-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        signUpForEvent(btn.getAttribute('data-event'));
+      });
+    });
+    container.querySelectorAll('.schedule-unsignup-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        removeSignup(btn.getAttribute('data-event'));
+        renderCalendar();
+        refreshSessionsListView();
+      });
+    });
+  }
+  function renderSessionItems(sessions) {
+    var signups = getSignups();
+    var html = '<ul class="event-list">';
+    sessions.forEach(function (s) {
+      var signedUp = !!signups[s.id];
+      var email = typeof signups[s.id] === 'string' ? signups[s.id] : '';
+      html += '<li class="event-item">';
+      html += '<h4>' + escapeHtml(s.title) + '</h4>';
+      html += '<p class="meta">' + (s.type === 'tutor' ? 'Tutor: ' + s.tutor + ' · ' : '') + formatSessionDate(s.date) + ', ' + s.time + ' – ' + s.endTime + '</p>';
+      html += '<p>' + escapeHtml(s.desc) + '</p>';
+      if (signedUp) {
+        html += '<p class="signup-confirmation">Confirmation sent to ' + escapeHtml(email || 'your email') + '. <a href="' + (s.meetingLink || '#') + '" target="_blank" rel="noopener">Meeting link</a></p>';
+        html += '<button type="button" class="btn btn-secondary schedule-unsignup-btn" data-event="' + s.id + '">Unsign up</button>';
+      } else {
+        html += '<button type="button" class="btn btn-primary schedule-signup-btn" data-event="' + s.id + '" data-title="' + escapeAttr(s.title) + '">Sign up</button>';
+      }
+      html += '</li>';
+    });
+    html += '</ul>';
+    return html;
+  }
+  var lastDayFilter = null;
+  function renderSessionsList() {
+    lastDayFilter = null;
+    var list = document.getElementById('schedule-sessions-list');
+    if (!list) return;
+    list.innerHTML = '<h3>All upcoming sessions</h3>' + renderSessionItems(SESSIONS);
+    bindSessionButtons(list);
+  }
+  function refreshSessionsListView() {
+    var list = document.getElementById('schedule-sessions-list');
+    if (!list) return;
+    if (lastDayFilter) {
+      var onDay = SESSIONS.filter(function (s) { return s.date === lastDayFilter; });
+      list.innerHTML = '<h3>Sessions on ' + formatSessionDate(lastDayFilter) + '</h3>' + renderSessionItems(onDay);
+    } else {
+      list.innerHTML = '<h3>All upcoming sessions</h3>' + renderSessionItems(SESSIONS);
+    }
+    bindSessionButtons(list);
+  }
+  function escapeHtml(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function escapeAttr(s) { return escapeHtml(s).replace(/"/g, '&quot;'); }
+
+  var globalEmailInput = document.getElementById('schedule-global-email');
+  var emailStatusEl = document.getElementById('schedule-email-status');
+  var saveEmailBtn = document.getElementById('schedule-save-email-btn');
+
+  function showEmailBarMessage(msg, isError) {
+    if (!emailStatusEl) return;
+    emailStatusEl.textContent = msg || '';
+    emailStatusEl.hidden = !msg;
+    emailStatusEl.classList.toggle('schedule-email-status-error', !!isError);
+    emailStatusEl.classList.toggle('schedule-email-status-ok', !!msg && !isError);
+  }
+
+  function getSavedEmail() {
+    var fromInput = (globalEmailInput && globalEmailInput.value) ? globalEmailInput.value.trim() : '';
+    if (fromInput) return fromInput;
+    try { return (localStorage.getItem(EMAIL_KEY) || '').trim(); } catch (_) { return ''; }
+  }
+
+  function signUpForEvent(eventId) {
+    var email = getSavedEmail();
+    if (!email) {
+      showEmailBarMessage('Enter your Gmail above and click Save email before signing up.', true);
+      if (globalEmailInput) globalEmailInput.focus();
+      return;
+    }
+    if (email.indexOf('@') === -1 || email.length < 5) {
+      showEmailBarMessage('Please enter a valid email address.', true);
+      return;
+    }
+    showEmailBarMessage('', false);
+    setSignup(eventId, email);
+    renderCalendar();
+    refreshSessionsListView();
+  }
+
+  if (saveEmailBtn && globalEmailInput) {
+    try {
+      var pref = localStorage.getItem(EMAIL_KEY);
+      if (pref) globalEmailInput.value = pref;
+    } catch (_) {}
+    saveEmailBtn.addEventListener('click', function () {
+      var v = (globalEmailInput.value || '').trim();
+      if (!v || v.indexOf('@') === -1) {
+        showEmailBarMessage('Enter a valid email address.', true);
+        return;
+      }
+      try { localStorage.setItem(EMAIL_KEY, v); } catch (_) {}
+      showEmailBarMessage('Saved. You can sign up for sessions below.', false);
+    });
+  }
+
+  renderCalendar();
+  renderSessionsList();
+})();
+  </script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

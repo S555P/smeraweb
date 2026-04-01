@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERRA – Student Learning Hub | Geography & World Studies</title>
+  <meta name="description" content="TERRA is an educational learning hub created by students, for students. Learn geography through peer-to-peer lessons, live tutoring, and collaborative study.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container container-header">
+      <a href="index.html" class="logo">
+        <img src="TERRA%20LOGO%20BACK.png" alt="TERRA" class="logo-img" width="40" height="40"> TERRA
+      </a>
+      <form id="terra-search-form" class="header-search" action="search.html" method="get" role="search">
+        <label for="terra-search-input" class="sr-only">Search lessons and units</label>
+        <input type="search" id="terra-search-input" name="q" placeholder="Search lessons..." maxlength="100" aria-label="Search">
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Learn Geography Together</h1>
+        <p>TERRA is a student-built learning hub for geography and world studies. Explore lessons, join live tutoring, track your progress, and connect with peers—all in one place.</p>
+        <div class="btn-group" style="justify-content: center; margin-top: 1.5rem;">
+          <a href="learn.html" class="btn btn-primary">Start Learning</a>
+          <a href="schedule.html" class="btn btn-secondary">Join Tutoring</a>
+          <a href="dashboard.html" class="btn btn-secondary">View Progress</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Our Mission</h2>
+        <div class="card card-with-pic">
+          <div class="card-pic-wrap">
+            <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80" alt="Globe and map study" class="card-pic" loading="lazy">
+          </div>
+          <div class="card-body">
+            <p class="mt-0">TERRA helps students understand geography through <strong>student-created lessons</strong>, <strong>collaboration</strong>, <strong>live peer tutoring</strong>, and <strong>visual progress tracking</strong>. We encourage learning by teaching and support one another in an inclusive, accessible environment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Featured Lessons</h2>
+        <div class="card-grid">
+          <div class="card card-featured">
+            <div class="card-icon">🗺️</div>
+            <h3>Geography Basics & Map Skills</h3>
+            <p>What is geography? Types of maps, directions, latitude and longitude. Perfect for getting started.</p>
+            <a href="learn.html#unit1" class="btn btn-primary">Start Unit 1</a>
+          </div>
+          <div class="card card-featured">
+            <div class="card-icon">🌍</div>
+            <h3>Earth & Space</h3>
+            <p>Shape of Earth, rotation, seasons, hemispheres, and time zones.</p>
+            <a href="learn.html#unit2" class="btn btn-primary">Start Unit 2</a>
+          </div>
+          <div class="card card-featured">
+            <div class="card-icon">🌊</div>
+            <h3>Continents & Oceans</h3>
+            <p>The seven continents, five oceans, landforms, and climate differences.</p>
+            <a href="learn.html#unit3" class="btn btn-primary">Start Unit 3</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Upcoming Live Sessions</h2>
+        <div class="card">
+          <p class="mt-0 mb-0">Check the <a href="schedule.html">Schedule</a> for peer-led tutoring sessions and group study times. Sign up with one click and join via the meeting link.</p>
+          <a href="schedule.html" class="btn btn-primary" style="margin-top: 1rem;">View Schedule</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TERRA – Student Learning Hub. Geography &amp; World Studies. Created by students, for students.</p>
+      <p><a href="learn.html">Learn</a> · <a href="schedule.html">Schedule</a> · <a href="dashboard.html">Dashboard</a> · <a href="community.html">Community</a> · <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+  <div id="terra-chat-widget"></div>
+  <script src="js/header.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

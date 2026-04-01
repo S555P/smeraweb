@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – TERRA | Progress Tracker</title>
+  <meta name="description" content="Track your learning progress on TERRA: unit completion, lessons completed, and achievement badges.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container container-header">
+      <a href="index.html" class="logo">
+        <img src="TERRA%20LOGO%20BACK.png" alt="TERRA" class="logo-img" width="40" height="40"> TERRA
+      </a>
+      <form id="terra-search-form" class="header-search" action="search.html" method="get" role="search">
+        <label for="terra-search-input" class="sr-only">Search lessons and units</label>
+        <input type="search" id="terra-search-input" name="q" placeholder="Search lessons..." maxlength="100" aria-label="Search">
+        <button type="submit" class="btn-search">Search</button>
+      </form>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="learn.html">Learn</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a href="contact.html">Contact</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Your Progress</h1>
+        <p>See how much you’ve completed and what’s next. Your progress is saved as you mark lessons complete on the Learn page.</p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Overview</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="number" id="stat-completed">0</span>
+            <span class="label">Lessons completed</span>
+          </div>
+          <div class="stat-card">
+            <span class="number" id="stat-total">36</span>
+            <span class="label">Total lessons</span>
+          </div>
+          <div class="stat-card">
+            <span class="number" id="stat-percent">0%</span>
+            <span class="label">Overall completion</span>
+          </div>
+          <div class="stat-card">
+            <span class="number" id="stat-units">0</span>
+            <span class="label">Units completed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Unit progress</h2>
+        <div class="card">
+          <p><strong>Unit 1: Geography Basics &amp; Map Skills</strong></p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-unit1" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+          </div>
+          <p id="unit1-text">0 of 6 lessons complete</p>
+          <a href="learn.html#unit1" class="btn btn-secondary">Go to Unit 1</a>
+        </div>
+        <div class="card">
+          <p><strong>Unit 2: Earth &amp; Space</strong></p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-unit2" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+          </div>
+          <p id="unit2-text">0 of 6 lessons complete</p>
+          <a href="learn.html#unit2" class="btn btn-secondary">Go to Unit 2</a>
+        </div>
+        <div class="card">
+          <p><strong>Unit 3: Continents &amp; Oceans</strong></p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-unit3" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+          </div>
+          <p id="unit3-text">0 of 6 lessons complete</p>
+          <a href="learn.html#unit3" class="btn btn-secondary">Go to Unit 3</a>
+        </div>
+        <div class="card">
+          <p><strong>Unit 4: Physical Geography</strong></p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-unit4" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+          </div>
+          <p id="unit4-text">0 of 6 lessons complete</p>
+          <a href="learn.html#unit4" class="btn btn-secondary">Go to Unit 4</a>
+        </div>
+        <div class="card">
+          <p><strong>Unit 5: Climate &amp; Weather</strong></p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-unit5" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+          </div>
+          <p id="unit5-text">0 of 6 lessons complete</p>
+          <a href="learn.html#unit5" class="btn btn-secondary">Go to Unit 5</a>
+        </div>
+        <div class="card">
+          <p><strong>Unit 6: Human &amp; Environmental Geography</strong></p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-unit6" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%"></div>
+          </div>
+          <p id="unit6-text">0 of 6 lessons complete</p>
+          <a href="learn.html#unit6" class="btn btn-secondary">Go to Unit 6</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2 class="section-title">Achievement badges</h2>
+        <div class="card">
+          <p class="mt-0">Earn badges for milestones and for helping others. Progress is tracked from the Learn page.</p>
+          <div class="badges" id="badges-container">
+            <span class="badge" id="badge-start"><span class="badge-icon" aria-hidden="true">🚀</span>First lesson</span>
+            <span class="badge" id="badge-u1"><span class="badge-icon" aria-hidden="true">🧭</span>Unit 1 complete</span>
+            <span class="badge" id="badge-u3"><span class="badge-icon" aria-hidden="true">🏔️</span>Halfway (3 units)</span>
+            <span class="badge" id="badge-all"><span class="badge-icon" aria-hidden="true">🌎</span>All units complete</span>
+            <span class="badge" id="badge-tutor"><span class="badge-icon" aria-hidden="true">🤝</span>Peer tutor</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TERRA – Student Learning Hub. Geography &amp; World Studies.</p>
+      <p><a href="learn.html">Learn</a> · <a href="schedule.html">Schedule</a> · <a href="dashboard.html">Dashboard</a> · <a href="contact.html">Contact</a></p>
+    </div>
+  </footer>
+  <div id="terra-chat-widget"></div>
+  <script src="js/header.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
